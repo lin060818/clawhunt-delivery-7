@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>葡萄糖环状分子静态场景（starter）</title>
+<style>body{font-family:system-ui,sans-serif;margin:24px;color:#1e293b}#stage{width:1280px;height:800px;background:#f8fafc;border:1px solid #cbd5e1}aside{width:280px}</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<h1>葡萄糖环状分子静态场景（starter）</h1>
+<p>已给：画布 1280×800、信息面板宽 280px、滑杆 0–100 步进 5、4 个视角按钮、原子坐标与键连接表（见 molecule-data.js）。待补见 scene.js / pick.js 的 TODO，约 60 分钟。</p>
+<div id="stage"></div>
+<aside><h2 id="panelTitle">原子信息</h2><div id="panelBody">TODO：点击原子后填充 5 字段</div>
+<button data-view="front">正面</button><button data-view="side">侧面</button><button data-view="top">俯视</button><button data-view="diag45">斜45度</button>
+<label>键长缩放 <span id="bondScaleVal">50</span></label><input id="bondScale" type="range" min="0" max="100" step="5" value="50"></aside>
+<script type="module" src="./scene.js"></script>
+</body></html>

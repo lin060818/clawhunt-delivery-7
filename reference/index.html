@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>葡萄糖环状分子静态场景</title>
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#e2e8f0;color:#1e293b}
+  header{padding:16px 24px 8px} h1{font-size:22px;margin:0} p{margin:6px 0;color:#475569;font-size:14px}
+  #layout{display:flex;gap:16px;padding:8px 24px 24px;align-items:flex-start}
+  #stage{width:1280px;height:800px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;flex:none}
+  aside{width:280px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:16px;box-sizing:border-box}
+  aside h2{font-size:16px;margin:0 0 10px} .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #e2e8f0;font-size:14px}
+  .row span{color:#64748b;flex:none} .row strong{text-align:right;font-weight:600}
+  .views{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+  button{padding:8px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;cursor:pointer;font-size:14px}
+  button:hover{background:#eef2ff} label{font-size:14px;display:block;margin-top:8px}
+  input[type=range]{width:100%} .hint{font-size:12px;color:#64748b;line-height:1.6}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header><h1>葡萄糖环状分子静态场景</h1><p>球棍模型呈现六元环（环原子 6 个：碳 5、氧 1）与羟基取代基（重原子共 12 个：碳 6、氧 6）。静态场景，无动画；拖动旋转、点击原子查看信息。</p></header>
+<div id="layout">
+  <div id="stage"></div>
+  <aside>
+    <h2 id="panelTitle">原子信息</h2>
+    <div id="panelBody"></div>
+    <div class="views">
+      <button data-view="front">正面</button><button data-view="side">侧面</button>
+      <button data-view="top">俯视</button><button data-view="diag45">斜45度</button>
+    </div>
+    <label>键长缩放 <span id="bondScaleVal">50</span>（0–100，步进 5）</label>
+    <input id="bondScale" type="range" min="0" max="100" step="5" value="50">
+    <p class="hint">滑杆 0→0.70 倍、50→1.00 倍、100→1.30 倍。坐标为合成示意值，非真实药物/蛋白数据。</p>
+  </aside>
+</div>
+<script type="module" src="./scene.js"></script>
+</body>
+</html>
